@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Shree Samarth Krupa Classes</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+}
+
+/* Header */
+header {
+    background: orange;
+    color: white;
+    text-align: center;
+    padding: 15px;
+}
+
+/* Nav */
+nav {
+    background: #333;
+    text-align: center;
+    padding: 10px;
+}
+
+nav a {
+    color: white;
+    margin: 15px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+/* Container */
+.container {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+}
+
+/* Sections */
+.section {
+    display: none;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 0px 5px gray;
+}
+
+.active {
+    display: block;
+}
+
+/* Footer */
+footer {
+    background: #2c3e50;
+    color: white;
+    text-align: center;
+    padding: 10px;
+}
+
+/* Login Modal */
+.modal {
+    display: none;
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.6);
+}
+
+.modal-content {
+    background: white;
+    width: 300px;
+    margin: 120px auto;
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+}
+
+input {
+    width: 90%;
+    padding: 10px;
+    margin: 10px 0;
+}
+
+button {
+    width: 100%;
+    padding: 10px;
+    background: green;
+    color: white;
+    border: none;
+}
+
+.error { color: red; }
+.success { color: green; }
+
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>Shree Samarth Krupa Classes</h1>
+<p>Online Class Management System</p>
+</header>
+
+<nav>
+<a href="#" onclick="showSection('home')">Home</a>
+<a href="#" onclick="showSection('about')">About</a>
+<a href="#" onclick="showSection('courses')">Courses</a>
+<a href="#" onclick="showSection('contact')">Contact</a>
+<a href="#" onclick="openLogin()">Login</a>
+</nav>
+
+<div class="container">
+
+<div id="home" class="section active">
+<h2>Home</h2>
+<p>
+Online Class Management System helps manage students, courses,
+and classes digitally. It improves learning and tracking performance.
+</p>
+</div>
+
+<div id="about" class="section">
+<h2>About Me</h2>
+<p>
+Shree Samarth Krupa Classes provides Abacus training to improve
+students' mental math skills, speed, and accuracy.
+</p>
+</div>
+
+<div id="courses" class="section">
+<h2>Courses</h2>
+<ul>
+<li>Basic Abacus</li>
+<li>Intermediate Abacus</li>
+<li>Advanced Mental Math</li>
+<li>Speed Calculation Training</li>
+</ul>
+</div>
+
+<div id="contact" class="section">
+<h2>Contact</h2>
+<p><b>Name:</b> Shree Samarth Krupa Classes</p>
+<p><b>Phone:</b> 9876543210</p>
+<p><b>Email:</b> samarthkrupa@gmail.com</p>
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 Shree Samarth Krupa Classes</p>
+</footer>
+
+<!-- LOGIN MODAL -->
+<div id="loginModal" class="modal">
+<div class="modal-content">
+
+<h2>Login</h2>
+
+<input type="text" id="name" placeholder="Enter Name">
+<input type="password" id="password" placeholder="Enter Password">
+
+<p id="error" class="error"></p>
+<p id="success" class="success"></p>
+
+<button onclick="validateLogin()">Submit</button>
+<br><br>
+<button onclick="closeLogin()">Close</button>
+
+</div>
+</div>
+
+<script>
+function showSection(sectionId) {
+    let sections = document.querySelectorAll(".section");
+    sections.forEach(sec => sec.classList.remove("active"));
+    document.getElementById(sectionId).classList.add("active");
+}
+
+function openLogin() {
+    document.getElementById("loginModal").style.display = "block";
+}
+
+function closeLogin() {
+    document.getElementById("loginModal").style.display = "none";
+}
+
+function validateLogin() {
+    let name = document.getElementById("name").value;
+    let password = document.getElementById("password").value;
+
+    let error = document.getElementById("error");
+    let success = document.getElementById("success");
+
+    error.innerHTML = "";
+    success.innerHTML = "";
+
+    if (name === "" || password === "") {
+        error.innerHTML = "Enter name and password!";
+        return;
+    }
+
+    if (password.length < 6) {
+        error.innerHTML = "Password must be 6+ characters!";
+        return;
+    }
+
+    success.innerHTML = "Done ✅ Login Successful";
+}
+</script>
+
+</body>
+</html>
